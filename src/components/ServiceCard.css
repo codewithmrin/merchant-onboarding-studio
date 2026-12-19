@@ -17,7 +17,7 @@
 }
 
 .service-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-8px);
 
   border-color: #93c5fd;
 
@@ -90,4 +90,20 @@
 .select-button:focus-visible {
   outline: 3px solid #93c5fd;
   outline-offset: 3px;
+}
+
+.service-card.selected {
+  border-color: var(--primary-color);
+  background-color: #eef2ff;
+  box-shadow: 0 0 0 1px var(--primary-color);
+}
+
+.service-card.selected .select-button {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.service-card.selected .service-icon {
+  background-color: var(--primary-color);
+  color: white;
 }

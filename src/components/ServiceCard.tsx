@@ -3,11 +3,15 @@ import "./ServiceCard.css";
 interface ServiceCardProps {
   title: string;
   description: string;
+  isSelected: boolean;
+  onToggle: () => void;
 }
 
 function ServiceCard(props: ServiceCardProps) {
   return (
-    <article className="service-card">
+    <article 
+      className={`service-card ${props.isSelected ? "selected" : ""}`}
+    >
       <div className="service-icon">
         {props.title.charAt(0)}
       </div>
@@ -16,8 +20,13 @@ function ServiceCard(props: ServiceCardProps) {
 
       <p>{props.description}</p>
 
-      <button className="select-button">
-        Select
+      <button 
+        type="button"
+        className="select-button"
+        onClick={props.onToggle}
+        aria-pressed={props.isSelected}
+      >
+        {props.isSelected ? "Selected ✓" : "Select"}
       </button>
     </article>
   );

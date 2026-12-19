@@ -1,0 +1,49 @@
+/* Progress indicator */
+
+.progress-container {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 16px 0;
+
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+
+  border-bottom: 3px solid transparent;
+}
+
+.step span {
+  width: 28px;
+  height: 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: #e2e8f0;
+  border-radius: 50%;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.step.active {
+  color: var(--primary-color);
+  border-bottom-color: var(--primary-color);
+}
+
+.step.active span {
+  background-color: var(--primary-color);
+  color: var(--white);
+}
