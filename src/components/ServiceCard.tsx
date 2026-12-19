@@ -25,6 +25,7 @@ function ServiceCard(props: ServiceCardProps) {
         className="select-button"
         onClick={props.onToggle}
         aria-pressed={props.isSelected}
+        aria-label={`Select ${props.title}`}
       >
         {props.isSelected ? "Selected ✓" : "Select"}
       </button>

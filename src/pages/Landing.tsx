@@ -1,16 +1,18 @@
 import { useState } from "react";
 import { services } from "../data/services.ts";
-import type { Service } from "../types/service";
 import ServiceCard from "../components/ServiceCard";
-import Header from "./static/NavBar.tsx";
-import PageHeader from "./static/PageHeader.tsx";
-import ProgressContainer from "./static/ProgressContainer.tsx";
+import NavBar from "./static/NavBar";
+import PageHeader from "./static/PageHeader";
+import ProgressContainer from "./static/ProgressContainer";
 
 import "./Landing.css";
 
 
 function Landing() {
   const [selectedServices, setSelectedServices] = useState<string[]>([]);
+  const selectedCount = selectedServices.length;
+  const hasSelection = selectedCount > 0;
+  const allSelected = services.length > 0 && selectedCount === services.length;
 
   function handleServiceToggle(serviceId: string) {
     setSelectedServices((prevSelectedServices) => {
@@ -24,18 +26,12 @@ function Landing() {
   }
 
   function handleSelectAllToggle() {
-    if (selectedServices.length === services.length) {
-      // If all services are selected, deselect all
-      setSelectedServices([]);
-    } else {
-      // If not all services are selected, select all
-      setSelectedServices(services.map((service) => service.id));
-    }
+    setSelectedServices(allSelected ? [] : services.map((service) => service.id));
   }
 
   return (
     <>
-      <Header />
+      <NavBar />
 
       <main className="container">
         <PageHeader />
@@ -49,7 +45,7 @@ function Landing() {
           </p>
 
           <div className="service-grid">
-            {services.map((service: Service) => (
+            {services.map((service) => (
               <ServiceCard
                 key={service.id}
                 title={service.title}
@@ -61,20 +57,22 @@ function Landing() {
           </div>
 
           <div className="footer-actions">
-            <p>{selectedServices.length} service{selectedServices.length !== 1 ? "s" : ""} selected</p>
+            <p aria-live="polite">
+              {selectedCount} service{selectedCount !== 1 ? "s" : ""} selected
+            </p>
             <span className="button-group">
             {
-                selectedServices.length > 0 && (
+                hasSelection && selectedCount < services.length && (
                 <button className="button clear-selection-button" onClick={() => setSelectedServices([])}>
                     Clear Selection
                 </button>
             )}
 
-            <button className="button select-all-button" onClick={() => handleSelectAllToggle()}>
-                {selectedServices.length === services.length ? "Deselect All" : "Select All"}
+            <button className="button select-all-button" onClick={handleSelectAllToggle}>
+                {allSelected ? "Deselect All" : "Select All"}
             </button>
             
-            <button className="button continue-button" disabled={selectedServices.length === 0}>
+            <button className="button continue-button" disabled={!hasSelection}>
               Continue →
             </button>
             </span>
