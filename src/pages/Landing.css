@@ -104,7 +104,6 @@
 /* Tablet */
 
 @media (width <= 900px) {
-@media (width <= 900px) {
   .service-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -112,7 +111,6 @@
 
 /* Mobile */
 
-@media (width <= 650px) {
 @media (width <= 650px) {
   .container {
     padding: 32px 16px;
