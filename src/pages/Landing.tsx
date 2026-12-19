@@ -7,7 +7,6 @@ import ProgressContainer from "./static/ProgressContainer";
 
 import "./Landing.css";
 
-
 function Landing() {
   const [selectedServices, setSelectedServices] = useState<string[]>([]);
   const selectedCount = selectedServices.length;
@@ -19,14 +18,16 @@ function Landing() {
       if (prevSelectedServices.includes(serviceId)) {
         // If the service is already selected, remove it from the array
         return prevSelectedServices.filter((id) => id !== serviceId);
-        }
+      }
       // If the service is not selected, add it to the array
       return [...prevSelectedServices, serviceId];
     });
   }
 
   function handleSelectAllToggle() {
-    setSelectedServices(allSelected ? [] : services.map((service) => service.id));
+    setSelectedServices(
+      allSelected ? [] : services.map((service) => service.id),
+    );
   }
 
   return (
@@ -61,22 +62,30 @@ function Landing() {
               {selectedCount} service{selectedCount !== 1 ? "s" : ""} selected
             </p>
             <span className="button-group">
-            {
-                hasSelection && selectedCount < services.length && (
-                <button className="button clear-selection-button" onClick={() => setSelectedServices([])}>
-                    Clear Selection
+              {hasSelection && selectedCount < services.length && (
+                <button
+                  className="button clear-selection-button"
+                  onClick={() => setSelectedServices([])}
+                >
+                  Clear Selection
                 </button>
-            )}
+              )}
 
-            <button className="button select-all-button" onClick={handleSelectAllToggle}>
+              <button
+                className="button select-all-button"
+                onClick={handleSelectAllToggle}
+              >
                 {allSelected ? "Deselect All" : "Select All"}
-            </button>
-            
-            <button className="button continue-button" disabled={!hasSelection}>
-              Continue →
-            </button>
+              </button>
+
+              <button
+                className="button continue-button"
+                disabled={!hasSelection}
+              >
+                Continue →
+              </button>
             </span>
-          </div>    
+          </div>
         </section>
       </main>
     </>

@@ -3,9 +3,9 @@ import Landing from "./pages/Landing";
 
 function App() {
   return (
-  <div className="app">
-    <Landing />
-  </div>
+    <div className="app">
+      <Landing />
+    </div>
   );
 }
 

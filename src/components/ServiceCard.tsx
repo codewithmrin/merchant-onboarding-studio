@@ -9,18 +9,14 @@ interface ServiceCardProps {
 
 function ServiceCard(props: ServiceCardProps) {
   return (
-    <article 
-      className={`service-card ${props.isSelected ? "selected" : ""}`}
-    >
-      <div className="service-icon">
-        {props.title.charAt(0)}
-      </div>
+    <article className={`service-card ${props.isSelected ? "selected" : ""}`}>
+      <div className="service-icon">{props.title.charAt(0)}</div>
 
       <h3>{props.title}</h3>
 
       <p>{props.description}</p>
 
-      <button 
+      <button
         type="button"
         className="select-button"
         onClick={props.onToggle}
