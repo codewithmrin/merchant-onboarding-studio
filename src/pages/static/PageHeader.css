@@ -27,7 +27,7 @@
   line-height: 1.6;
 }
 
-@media (max-width: 650px) {
+@media (width <= 650px) {
   .page-header h1 {
     font-size: 28px;
   }

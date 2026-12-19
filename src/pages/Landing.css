@@ -60,7 +60,6 @@
 
 .button-group {
   display: flex;
-  display: flex;
   align-items: center;
   justify-content: flex-end;
   flex-wrap: wrap;
@@ -92,19 +91,20 @@
   border-radius: 8px;
 }
 
-.continue-button:hover:not(:disabled) {
-  background-color: var(--primary-hover);
-}
-
 .continue-button:disabled {
   background-color: #e2e8f0;
   color: #64748b;
   cursor: not-allowed;
 }
 
+
+.continue-button:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+}
+
 /* Tablet */
 
-@media (max-width: 900px) {
+@media (width <= 900px) {
   .service-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -112,7 +112,7 @@
 
 /* Mobile */
 
-@media (max-width: 650px) {
+@media (width <= 650px) {
   .container {
     padding: 32px 16px;
   }
@@ -129,6 +129,7 @@
     flex-direction: column;
     gap: 16px;
   }
+  
   .button-group {
     width: 100%;
     flex-direction: column;

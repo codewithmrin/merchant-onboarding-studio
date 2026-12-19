@@ -37,7 +37,7 @@
   font-weight: 600;
 }
 
-@media (max-width: 650px) {
+@media (width <= 650px) {
   .navbar-content {
     padding: 16px;
   }
