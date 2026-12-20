@@ -8,7 +8,7 @@
 
 /* Service selection */
 
-.service-section {
+.section-container {
   background-color: var(--white);
   padding: 36px;
 
@@ -18,7 +18,7 @@
   box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
 }
 
-.service-section h2 {
+.section-container > h2 {
   font-size: 24px;
   letter-spacing: -0.5px;
   margin-bottom: 8px;
@@ -64,6 +64,7 @@
   justify-content: flex-end;
   flex-wrap: wrap;
   gap: 1rem;
+  margin-left: auto;
 }
 
 .button {
@@ -120,7 +121,7 @@
     grid-template-columns: 1fr;
   }
 
-  .service-section {
+  .section-container {
     padding: 20px;
   }
 
