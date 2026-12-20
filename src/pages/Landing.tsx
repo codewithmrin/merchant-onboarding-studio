@@ -6,9 +6,11 @@ import PageHeader from "./static/PageHeader";
 import ProgressContainer from "./static/ProgressContainer";
 
 import "./Landing.css";
+type Step = "services" | "configuration" | "review";
 
 function Landing() {
   const [selectedServices, setSelectedServices] = useState<string[]>([]);
+  const [currentStep, setCurrentStep] = useState<Step>("services");
   const selectedCount = selectedServices.length;
   const hasSelection = selectedCount > 0;
   const allSelected = services.length > 0 && selectedCount === services.length;
@@ -30,6 +32,22 @@ function Landing() {
     );
   }
 
+  function handleNext() {
+    if (currentStep === "services") {
+      setCurrentStep("configuration");
+    } else if (currentStep === "configuration") {
+      setCurrentStep("review");
+    }
+  }
+
+  function handleBack() {
+    if (currentStep === "review") {
+      setCurrentStep("configuration");
+    } else if (currentStep === "configuration") {
+      setCurrentStep("services");
+    }
+  }
+
   return (
     <>
       <NavBar />
@@ -37,7 +55,7 @@ function Landing() {
       <main className="container">
         <PageHeader />
         <ProgressContainer />
-
+        {currentStep === "services" && (
         <section className="service-section">
           <h2>Select your services</h2>
 
@@ -56,37 +74,74 @@ function Landing() {
               />
             ))}
           </div>
+        </section>
+        )}
+        
+        {currentStep === "configuration" && (
+            <section className="configuration-section">
+                <h2>Configure your services</h2>
 
-          <div className="footer-actions">
-            <p aria-live="polite">
+                <p className="section-description">
+                    You have selected {selectedCount} service{selectedCount !== 1 ? "s" : ""}. Configure them below.
+                </p>
+            </section>
+        )}
+        {currentStep === "review" && (
+            <section className="review-section">
+                <h2>Review your selections</h2>
+
+                <p className="section-description">
+                    You have selected {selectedCount} service{selectedCount !== 1 ? "s" : ""}. Review them below.
+                </p>
+            </section>
+        )}
+
+        <div className="footer-actions">
+            {currentStep !== "review" && <p aria-live="polite">
               {selectedCount} service{selectedCount !== 1 ? "s" : ""} selected
-            </p>
+            </p>}
             <span className="button-group">
-              {hasSelection && selectedCount < services.length && (
-                <button
-                  className="button clear-selection-button"
-                  onClick={() => setSelectedServices([])}
-                >
-                  Clear Selection
-                </button>
-              )}
+                {currentStep !== "services" && (
+                  <button className="button back-button" onClick={handleBack}>
+                    ← Back
+                  </button>
+                )}
+                {currentStep === "services" && hasSelection && selectedCount < services.length && (
+                    <button
+                    className="button clear-selection-button"
+                    onClick={() => setSelectedServices([])}
+                    >
+                    Clear Selection
+                    </button>
+                )}
 
-              <button
-                className="button select-all-button"
-                onClick={handleSelectAllToggle}
-              >
-                {allSelected ? "Deselect All" : "Select All"}
-              </button>
+                {currentStep === "services" && (
+                    <button
+                    className="button select-all-button"
+                    onClick={handleSelectAllToggle}
+                    >
+                    {allSelected ? "Deselect All" : "Select All"}
+                    </button>
+                )}
 
-              <button
-                className="button continue-button"
-                disabled={!hasSelection}
-              >
-                Continue →
-              </button>
+                {currentStep !== "review" && (
+                    <button
+                        className="button continue-button"
+                        disabled={!hasSelection}
+                        onClick={handleNext}
+                    >
+                        Continue →
+                    </button>
+                )}
+                {currentStep === "review" && (
+                    <button
+                        className="button submit-button"
+                    >
+                        Submit
+                    </button>
+                )}
             </span>
           </div>
-        </section>
       </main>
     </>
   );
