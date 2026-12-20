@@ -4,10 +4,9 @@ import ServiceCard from "../components/ServiceCard";
 import NavBar from "./static/NavBar";
 import PageHeader from "./static/PageHeader";
 import ProgressContainer from "./static/ProgressContainer";
+import type { Step } from "../types/onboarding.ts";
 
 import "./Landing.css";
-
-type Step = "services" | "configuration" | "review";
 
 function Landing() {
   const [selectedServices, setSelectedServices] = useState<string[]>([]);
@@ -40,6 +39,8 @@ function Landing() {
   }
 
   function handleNext() {
+    if (!hasSelection) return;
+
     if (currentStep === "services") {
       setCurrentStep("configuration");
     } else if (currentStep === "configuration") {
@@ -71,7 +72,7 @@ function Landing() {
                 Choose one or more services to enable for your store.
               </p>
 
-              <div className="section-grid service-grid">
+              <div className="service-grid">
                 {services.map((service) => (
                   <ServiceCard
                     key={service.id}
@@ -167,13 +168,13 @@ function Landing() {
               )}
 
               {currentStep === "review" ? (
-                <button type="button" className="button continue-button">
+                <button type="button" className="button primary-button">
                   Submit
                 </button>
               ) : (
                 <button
                   type="button"
-                  className="button continue-button"
+                  className="button primary-button"
                   disabled={!hasSelection}
                   onClick={handleNext}
                 >

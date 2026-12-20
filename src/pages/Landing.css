@@ -84,21 +84,20 @@
   border-radius: 8px;
 }
 
-.continue-button {
+.primary-button {
   background-color: var(--primary-color);
   color: var(--white);
 
   border: none;
-  border-radius: 8px;
 }
 
-.continue-button:disabled {
+.primary-button:disabled {
   background-color: #e2e8f0;
   color: #64748b;
   cursor: not-allowed;
 }
 
-.continue-button:hover:not(:disabled) {
+.primary-button:hover:not(:disabled) {
   background-color: var(--primary-hover);
 }
 
