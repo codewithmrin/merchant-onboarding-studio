@@ -18,7 +18,7 @@
   box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
 }
 
-.section-container > h2 {
+.section-container h2 {
   font-size: 24px;
   letter-spacing: -0.5px;
   margin-bottom: 8px;
