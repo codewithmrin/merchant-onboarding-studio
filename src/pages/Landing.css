@@ -8,7 +8,7 @@
 
 /* Service selection */
 
-.service-section {
+.section-container {
   background-color: var(--white);
   padding: 36px;
 
@@ -18,7 +18,7 @@
   box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
 }
 
-.service-section h2 {
+.section-container h2 {
   font-size: 24px;
   letter-spacing: -0.5px;
   margin-bottom: 8px;
@@ -64,6 +64,7 @@
   justify-content: flex-end;
   flex-wrap: wrap;
   gap: 1rem;
+  margin-left: auto;
 }
 
 .button {
@@ -83,21 +84,20 @@
   border-radius: 8px;
 }
 
-.continue-button {
+.primary-button {
   background-color: var(--primary-color);
   color: var(--white);
 
   border: none;
-  border-radius: 8px;
 }
 
-.continue-button:disabled {
+.primary-button:disabled {
   background-color: #e2e8f0;
   color: #64748b;
   cursor: not-allowed;
 }
 
-.continue-button:hover:not(:disabled) {
+.primary-button:hover:not(:disabled) {
   background-color: var(--primary-hover);
 }
 
@@ -120,7 +120,7 @@
     grid-template-columns: 1fr;
   }
 
-  .service-section {
+  .section-container {
     padding: 20px;
   }
 
